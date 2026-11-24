@@ -10,198 +10,162 @@ namespace Csharp
             // ---------- Q01 ----------
             {
                 Console.WriteLine("--- Q01 ---");
-                string title = "clean code";
-                string upperTitle = title.ToUpper();
-                Console.WriteLine(title);
-                Console.WriteLine(upperTitle);
+                double[] prices = { 25.5, 40.0, 33.75 };
+                Console.WriteLine(prices[1]);
             }
 
             // ---------- Q02 ----------
             {
                 Console.WriteLine("--- Q02 ---");
-                string a = "Clean Code";
-                string b = "Clean Code";
-                Console.WriteLine(ReferenceEquals(a, b));
+                int[,] shelfCopies =
+                {
+                    { 3, 5 },
+                    { 1, 4 }
+                };
+                Console.WriteLine(shelfCopies[1, 0]);
             }
 
             // ---------- Q03 ----------
             {
                 Console.WriteLine("--- Q03 ---");
-                StringBuilder sb = new StringBuilder();
-                sb.Append("Book List");
-                sb.Append(" - Updated");
-                Console.WriteLine(sb);
+                PrintWelcomeMessage();
+            }
 
-                // ---------- Q04 ----------
+            // ---------- Q04 ----------
+            {
                 Console.WriteLine("--- Q04 ---");
-                sb.Replace("Book List", "Library");
-                Console.WriteLine(sb);
+                PrintBookTitle("Clean Code");
             }
 
             // ---------- Q05 ----------
             {
                 Console.WriteLine("--- Q05 ---");
-                string title = "Clean Code";
-                int pages = 464;
-                string sentence = "Book: " + title + ", Pages: " + pages;
-                Console.WriteLine(sentence);
+                int pages = 400;
+                AddBonusPages(pages);
+                Console.WriteLine(pages);
             }
 
             // ---------- Q06 ----------
             {
                 Console.WriteLine("--- Q06 ---");
-                string title = "Clean Code";
-                int pages = 464;
-                string sentence = $"Book: {title}, Pages: {pages}";
-                Console.WriteLine(sentence);
+                double[] prices = { 25.5, 40.0 };
+                ApplyDiscount(prices);
+                Console.WriteLine(prices[0]);
             }
 
             // ---------- Q07 ----------
             {
                 Console.WriteLine("--- Q07 ---");
-                string title = "Clean Code";
-                int pages = 464;
-                string sentence = string.Format("Book: {0}, Pages: {1}", title, pages);
-                Console.WriteLine(sentence);
+                int pages = 400;
+                AddBonusPagesByRef(ref pages);
+                Console.WriteLine(pages);
+
             }
 
             // ---------- Q08 ----------
             {
                 Console.WriteLine("--- Q08 ---");
-                int pages = 464;
-                if (pages > 300)
-                {
-                    Console.WriteLine("Long Book");
-                }
-                else
-                {
-                    Console.WriteLine("Short Book");
-                }
+                double[] prices = { 25.5, 40.0 };
+                ReplaceArray(ref prices);
+                Console.WriteLine(prices.Length);
             }
 
             // ---------- Q09 ----------
             {
                 Console.WriteLine("--- Q09 ---");
-                int pages = 464;
-                bool isAvailable = true;
-                if (pages > 300 && isAvailable)
+                if (TryGetPrice("Clean Code", out double price))
                 {
-                    Console.WriteLine("You can borrow this book");
+                    Console.WriteLine(price); // 25.5
+                }
+
+                if (!TryGetPrice("Unknown Book", out double missingPrice))
+                {
+                    Console.WriteLine($"Not found, price = {missingPrice}"); // 0
                 }
             }
 
             // ---------- Q10 ----------
             {
                 Console.WriteLine("--- Q10 ---");
-                string title = "Refactoring";
-                switch (title)
-                {
-                    case "Clean Code":
-                        Console.WriteLine("Great choice!");
-                        break;
-                    case "Refactoring":
-                        Console.WriteLine("Nice pick!");
-                        break;
-                    default:
-                        Console.WriteLine("Never heard of it");
-                        break;
-                }
+                PrintBookInfo("Clean Code");
+                PrintBookInfo("Clean Code", 464);
             }
 
             // ---------- Q11 ----------
             {
                 Console.WriteLine("--- Q11 ---");
-                int pages = 464;
-                string sizeLabel = pages > 300 ? "Long Book" : "Short Book";
-                Console.WriteLine(sizeLabel);
+                PrintBookInfo(pages: 464, title: "Clean Code");
             }
-
-            string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
 
             // ---------- Q12 ----------
             {
                 Console.WriteLine("--- Q12 ---");
-                for (int i = 0; i < books.Length; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {books[i]}");
-                }
-            }
-
-            // ---------- Q13 ----------
-            {
-                Console.WriteLine("--- Q13 ---");
-                int i = 0;
-                while (i < books.Length)
-                {
-                    Console.WriteLine(books[i]);
-                    i++;
-                }
-            }
-
-            // ---------- Q14 ----------
-            {
-                Console.WriteLine("--- Q14 ---");
-                int count = 0;
-                do
-                {
-                    Console.WriteLine("Checking book...");
-                    count++;
-                } while (count < 3);
-            }
-
-            // ---------- Q15 ----------
-            {
-                Console.WriteLine("--- Q15 ---");
-                foreach (string book in books)
-                {
-                    Console.WriteLine(book);
-                }
-            }
-
-            // ---------- Q16 ----------
-            {
-                Console.WriteLine("--- Q16 ---");
-                foreach (string book in books)
-                {
-                    if (book == "Refactoring")
-                    {
-                        break;
-                    }
-                    Console.WriteLine(book);
-                }
-            }
-
-            // ---------- Q17 ----------
-            {
-                Console.WriteLine("--- Q17 ---");
-                foreach (string book in books)
-                {
-                    if (book == "The Pragmatic Programmer")
-                    {
-                        continue;
-                    }
-                    Console.WriteLine(book);
-                }
-            }
-
-            // ---------- Q18 ----------
-            {
-                Console.WriteLine("--- Q18 ---");
-                PrintFirstBook(books);
-
-                string[] emptyBooks = { };
-                PrintFirstBook(emptyBooks);
+                PrintAllTitles("Clean Code", "The Pragmatic Programmer", "Refactoring");
             }
         }
 
-        static void PrintFirstBook(string[] books)
+        // Q03
+        static void PrintWelcomeMessage()
         {
-            if (books.Length == 0)
+            Console.WriteLine("Welcome to the Library!");
+        }
+
+        // Q04
+        static void PrintBookTitle(string title)
+        {
+            Console.WriteLine("Book title: " + title);
+        }
+
+        // Q05
+        static void AddBonusPages(int pages)
+        {
+            pages += 50;
+        }
+
+        // Q06
+        static void ApplyDiscount(double[] prices)
+        {
+            prices[0] -= 5;
+        }
+
+        // Q07
+        static void AddBonusPagesByRef(ref int pages)
+        {
+            pages += 50;
+        }
+
+        // Q08
+        static void ReplaceArray(ref double[] prices)
+        {
+            prices = new double[] { 10.0, 12.5, 15.0 };
+        }
+
+        // Q09
+        static bool TryGetPrice(string title, out double price)
+        {
+            if (title == "Clean Code")
             {
-                return;
+                price = 25.5;
+                return true;
             }
 
-            Console.WriteLine(books[0]);
+            price = 0;
+            return false;
+        }
+
+        // Q10
+        static void PrintBookInfo(string title, int pages = 300)
+        {
+            Console.WriteLine($"Title: {title}, Pages: {pages}");
+        }
+
+        // Q12
+        static void PrintAllTitles(params string[] titles)
+        {
+            foreach (string title in titles)
+            {
+                Console.WriteLine(title);
+            }
         }
     }
 }
